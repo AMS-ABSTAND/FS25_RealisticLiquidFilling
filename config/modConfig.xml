@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!--
+    Realistic Liquid Filling - Configuration
+
+    All fillRate / dischargeRate values are in liters per second (L/s).
+    The same value is applied to ALL vehicles supporting the given fill type
+    (= "homogeneous" — slurry behaves identically no matter what mod the tank is from).
+
+    fillRate     = how fast the vehicle is FILLED at a station / lagoon / tank trailer
+    dischargeRate = how fast the vehicle is EMPTIED via discharge node (tipping on ground / pumping)
+-->
+<realisticLiquidFilling>
+    <!-- Master switch -->
+    <enabled value="true"/>
+
+    <!-- Logs every modified vehicle and pump cycle to log.txt -->
+    <debug value="false"/>
+
+    <!-- Pump physics -->
+    <pump>
+        <!-- Time the pump needs to ramp from 0 -> full rate when starting up. 0 = instant. -->
+        <rampUpSeconds value="3"/>
+
+        <!-- If true, fill rate drops to 0 unless the root vehicle's engine is running. -->
+        <requireMotor value="true"/>
+
+        <!-- If true, the FillUnit's fillTrigger.consumePtoPower flag is forced on,
+             so the PTO animation runs and PowerConsumer is informed. -->
+        <consumePtoPower value="true"/>
+
+        <!-- Extra PTO load applied to PowerConsumer-equipped vehicles while pumping.
+             0.0 = no extra load, 1.0 = full neededMaxPtoPower of the implement. -->
+        <ptoLoadFactor value="1.0"/>
+
+        <!-- Tractor RPM affects pump rate (PTO-driven pumps work this way in reality).
+             rpmFactorIdle: rate factor at engine idle  (≈ 800 RPM)
+             rpmFactorMax:  rate factor at engine max   (≈ 2200 RPM)
+             Linear in between. Disable to keep a constant rate. -->
+        <rpmScaling value="true"/>
+        <rpmFactorIdle value="0.5"/>
+        <rpmFactorMax value="1.1"/>
+
+        <!-- Pulsation: real pumps don't deliver perfectly smooth flow.
+             pulsationStrength = peak deviation around the target rate (0.06 = ±6 %)
+             pulsationHz       = pulses per second (1.5 = ~lobes of a real pump) -->
+        <pulsation value="true"/>
+        <pulsationStrength value="0.06"/>
+        <pulsationHz value="1.5"/>
+
+        <!-- Auto-throttle: while pumping, request a minimum PTO RPM from the
+             tractor's engine. Same mechanism the game uses when you turn on
+             a cultivator/baler/mower — the engine revs up automatically.
+             autoThrottlePtoRpm = required PTO RPM (540 ≈ 1500 motor RPM on
+             a typical tractor; raise to 1000 for high-load implements). -->
+        <autoThrottle value="true"/>
+        <autoThrottlePtoRpm value="540"/>
+    </pump>
+
+    <!-- Live HUD pump-rate readout -->
+    <hud>
+        <enabled value="true"/>
+    </hud>
+
+    <!--
+        Fill type rules. Order matters: first matching rule wins.
+        A vehicle "matches" if any of its fillUnits supports the given fillType.
+    -->
+    <fillTypes>
+        <fillType name="LIQUIDMANURE"     fillRate="100" dischargeRate="250"/>
+        <fillType name="DIGESTATE"        fillRate="100" dischargeRate="250"/>
+        <fillType name="LIQUIDFERTILIZER" fillRate="50"  dischargeRate="150"/>
+        <fillType name="HERBICIDE"        fillRate="50"  dischargeRate="150"/>
+    </fillTypes>
+</realisticLiquidFilling>

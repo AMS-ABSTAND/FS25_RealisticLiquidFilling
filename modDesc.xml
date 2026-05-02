@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<modDesc descVersion="107">
+    <author>Florian</author>
+    <version>1.6.1.0</version>
+    <title>
+        <en>Realistic Liquid Filling</en>
+        <de>Realistische Flüssigkeits-Befüllung</de>
+    </title>
+    <description>
+        <en>Makes filling and emptying of slurry tanks and liquid fertilizer/herbicide sprayers more realistic. Applies the same homogeneous values to ALL vehicles automatically (no need to edit individual mods). Configurable via config/modConfig.xml in the mod folder.</en>
+        <de>Macht das Befüllen und Entleeren von Güllefässern und Düngespritzen realistischer. Wendet einheitliche (homogene) Werte automatisch auf ALLE Fahrzeuge an, ohne dass einzelne Mods angepasst werden müssen. Konfigurierbar über config/modConfig.xml im Mod-Ordner.</de>
+    </description>
+    <iconFilename>icon.dds</iconFilename>
+    <multiplayer supported="true"/>
+
+    <extraSourceFiles>
+        <!-- Load order is significant. Each file may reference the
+             namespace and helpers established by the files above it. -->
+        <sourceFile filename="scripts/RealisticLiquidFilling.lua"/>  <!-- core: namespace, log, defaults -->
+        <sourceFile filename="scripts/Config.lua"/>                  <!-- modSettings IO -->
+        <sourceFile filename="scripts/State.lua"/>                   <!-- per-vehicle state, rules, ramp math -->
+        <sourceFile filename="scripts/Hud.lua"/>                     <!-- renderText overlay -->
+        <sourceFile filename="scripts/FillUnitHooks.lua"/>           <!-- main vehicle hooks -->
+        <sourceFile filename="scripts/LoadTriggerSpy.lua"/>          <!-- aux: FillTriggerVehicle + LoadTrigger spy -->
+    </extraSourceFiles>
+</modDesc>
